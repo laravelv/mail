@@ -1,0 +1,7 @@
+Module {
+	name: 'mail'
+	description: 'Laravel V mail: Mailables with log and SMTP drivers plus a counting service.'
+	version: '0.1.0'
+	license: 'MIT'
+	dependencies: []
+}
