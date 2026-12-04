@@ -9,7 +9,7 @@ dispatcher.
 ```sh
 mkdir -p .vmodules/laravelv
 git clone https://github.com/laravelv/mail .vmodules/laravelv/mail
-git -C .vmodules/laravelv/mail checkout v0.1.0
+git -C .vmodules/laravelv/mail checkout v0.5.0
 ```
 
 ## Use
