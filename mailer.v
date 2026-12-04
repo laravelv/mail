@@ -40,8 +40,8 @@ pub fn new_log_mailer(path string) LogMailer {
 }
 
 // send appends the mailable to the log.
-pub fn (m LogMailer) send(mail Mailable) ! {
-	line := '${time.now().format_ss()} to=${mail.to} subject=${mail.subject} markdown=${mail.markdown} body=${mail.body}\n'
+pub fn (m LogMailer) send(mailable Mailable) ! {
+	line := '${time.now().format_ss()} to=${mailable.to} subject=${mailable.subject} markdown=${mailable.markdown} body=${mailable.body}\n'
 	existing := os.read_file(m.path) or { '' }
 	os.write_file(m.path, existing + line)!
 }
@@ -70,14 +70,14 @@ pub fn new_smtp_mailer(config SmtpConfig, fallback_path string) SmtpMailer {
 }
 
 // send validates the envelope then records via the fallback log.
-pub fn (m SmtpMailer) send(mail Mailable) ! {
-	if mail.to == '' {
+pub fn (m SmtpMailer) send(mailable Mailable) ! {
+	if mailable.to == '' {
 		return error('mailer: recipient is required')
 	}
 	if m.config.host == '' {
 		return error('mailer: smtp host is required')
 	}
-	m.fallback.send(mail)!
+	m.fallback.send(mailable)!
 }
 
 // MailerService dispatches through the configured driver.
@@ -93,8 +93,8 @@ pub fn new_mailer_service(driver MailDriver) MailerService {
 }
 
 // send delivers one mailable and counts it.
-pub fn (mut s MailerService) send(mail Mailable) ! {
-	s.driver.send(mail)!
+pub fn (mut s MailerService) send(mailable Mailable) ! {
+	s.driver.send(mailable)!
 	s.sent++
 }
 
