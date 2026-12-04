@@ -1,5 +1,7 @@
 # laravelv/mail
 
+[![CI](https://github.com/laravelv/mail/actions/workflows/ci.yml/badge.svg)](https://github.com/laravelv/mail/actions/workflows/ci.yml) [![Version](https://img.shields.io/github/v/tag/laravelv/mail)](https://github.com/laravelv/mail/releases)
+
 Mail for Laravel V (`import laravelv.mail`): `Mailable` structs, `LogMailer`
 (local dev), `SmtpMailer` (validates + log fallback), `MailerService`
 dispatcher.
@@ -22,3 +24,7 @@ m.as_markdown()
 mut svc := mail.new_mailer_service(mail.new_log_mailer('mail.log'))
 svc.send(m)!
 ```
+
+## License
+
+MIT — see [LICENSE](LICENSE).
